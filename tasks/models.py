@@ -1,0 +1,92 @@
+from django.db import models
+from django.conf import settings
+from django.utils import timezone
+import math
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=100)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='categories')
+    color = models.CharField(max_length=7, default='#6c757d')  # hex color
+
+    class Meta:
+        verbose_name_plural = 'categories'
+        unique_together = ('name', 'user')
+
+    def __str__(self):
+        return self.name
+
+
+class Task(models.Model):
+    PRIORITY_LOW = 'low'
+    PRIORITY_MEDIUM = 'medium'
+    PRIORITY_HIGH = 'high'
+    PRIORITY_CRITICAL = 'critical'
+
+    PRIORITY_CHOICES = [
+        (PRIORITY_LOW, 'Low'),
+        (PRIORITY_MEDIUM, 'Medium'),
+        (PRIORITY_HIGH, 'High'),
+        (PRIORITY_CRITICAL, 'Critical'),
+    ]
+
+    STATUS_TODO = 'todo'
+    STATUS_IN_PROGRESS = 'in_progress'
+    STATUS_DONE = 'done'
+
+    STATUS_CHOICES = [
+        (STATUS_TODO, 'To Do'),
+        (STATUS_IN_PROGRESS, 'In Progress'),
+        (STATUS_DONE, 'Done'),
+    ]
+
+    RECURRENCE_NONE = 'none'
+    RECURRENCE_DAILY = 'daily'
+    RECURRENCE_WEEKLY = 'weekly'
+    RECURRENCE_MONTHLY = 'monthly'
+
+    RECURRENCE_CHOICES = [
+        (RECURRENCE_NONE, 'None'),
+        (RECURRENCE_DAILY, 'Daily'),
+        (RECURRENCE_WEEKLY, 'Weekly'),
+        (RECURRENCE_MONTHLY, 'Monthly'),
+    ]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tasks')
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True, related_name='tasks')
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default=PRIORITY_MEDIUM)
+    status = models.CharField(max_length=15, choices=STATUS_CHOICES, default=STATUS_TODO)
+    deadline = models.DateTimeField(null=True, blank=True)
+    recurrence = models.CharField(max_length=10, choices=RECURRENCE_CHOICES, default=RECURRENCE_NONE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def is_overdue(self):
+        if self.deadline and self.status != self.STATUS_DONE:
+            return timezone.now() > self.deadline
+        return False
+
+    @property
+    def days_until_deadline(self):
+        if self.deadline:
+            delta = self.deadline - timezone.now()
+            seconds = delta.total_seconds()
+            if seconds <= 0:
+                return 0
+            return math.ceil(seconds / 86400)
+        return None
+
+    def mark_complete(self):
+        self.status = self.STATUS_DONE
+        self.completed_at = timezone.now()
+        self.save()
