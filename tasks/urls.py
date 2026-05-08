@@ -7,6 +7,7 @@ urlpatterns = [
     path('', views.task_list, name='list'),
     path('create/', views.task_create, name='create'),
     path('report/', views.task_report, name='report'),
+    path('activity/', views.activity_log, name='activity'),
     path('export/csv/', views.task_export_csv, name='export_csv'),
     path('export/json/', views.task_export_json, name='export_json'),
     path('<int:pk>/', views.task_detail, name='detail'),

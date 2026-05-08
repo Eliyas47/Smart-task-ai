@@ -103,3 +103,34 @@ class Task(models.Model):
             # Approximate: add 30 days
             return self.deadline + timezone.timedelta(days=30)
         return None
+
+
+class TaskActivity(models.Model):
+    ACTION_CREATED = 'created'
+    ACTION_UPDATED = 'updated'
+    ACTION_COMPLETED = 'completed'
+    ACTION_DELETED = 'deleted'
+    ACTION_CATEGORY_CREATED = 'category_created'
+    ACTION_EXPORTED = 'exported'
+
+    ACTION_CHOICES = [
+        (ACTION_CREATED, 'Created'),
+        (ACTION_UPDATED, 'Updated'),
+        (ACTION_COMPLETED, 'Completed'),
+        (ACTION_DELETED, 'Deleted'),
+        (ACTION_CATEGORY_CREATED, 'Category Created'),
+        (ACTION_EXPORTED, 'Exported'),
+    ]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='task_activities')
+    task = models.ForeignKey(Task, on_delete=models.SET_NULL, null=True, blank=True, related_name='activities')
+    task_title = models.CharField(max_length=255)
+    action = models.CharField(max_length=32, choices=ACTION_CHOICES)
+    summary = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.get_action_display()}: {self.task_title}'

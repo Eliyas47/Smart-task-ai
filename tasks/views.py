@@ -7,6 +7,7 @@ from django.db import models
 from .models import Task, Category
 from .forms import TaskForm, CategoryForm, TaskFilterForm
 from .services.analytics import TaskAnalyticsService
+from .services.activity import log_activity, recent_activities
 from .services.exporting import TaskExportService
 
 
@@ -48,6 +49,7 @@ def task_create(request):
             task = form.save(commit=False)
             task.user = request.user
             task.save()
+            log_activity(request.user, 'created', task=task, summary=f'Task "{task.title}" created')
             messages.success(request, f'Task "{task.title}" created successfully.')
             return redirect('tasks:list')
     else:
@@ -68,6 +70,7 @@ def task_edit(request, pk):
         form = TaskForm(request.user, request.POST, instance=task)
         if form.is_valid():
             form.save()
+            log_activity(request.user, 'updated', task=task, summary=f'Task "{task.title}" updated')
             messages.success(request, f'Task "{task.title}" updated.')
             return redirect('tasks:detail', pk=task.pk)
     else:
@@ -80,6 +83,7 @@ def task_delete(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == 'POST':
         title = task.title
+        log_activity(request.user, 'deleted', task_title=title, summary=f'Task "{title}" deleted')
         task.delete()
         messages.success(request, f'Task "{title}" deleted.')
         return redirect('tasks:list')
@@ -91,6 +95,7 @@ def task_delete(request, pk):
 def task_complete(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
     task.mark_complete()
+    log_activity(request.user, 'completed', task=task, summary=f'Task "{task.title}" completed')
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
         return JsonResponse({'status': 'ok', 'message': f'Task "{task.title}" marked complete.'})
     messages.success(request, f'Task "{task.title}" marked as complete.')
@@ -111,6 +116,7 @@ def category_create(request):
             category = form.save(commit=False)
             category.user = request.user
             category.save()
+            log_activity(request.user, 'category_created', task_title=category.name, summary=f'Category "{category.name}" created')
             messages.success(request, f'Category "{category.name}" created.')
             return redirect('tasks:categories')
     else:
@@ -138,10 +144,18 @@ def task_report(request):
 @login_required
 def task_export_csv(request):
     tasks = Task.objects.filter(user=request.user).select_related('category')
+    log_activity(request.user, 'exported', summary='Exported tasks as CSV')
     return TaskExportService(tasks).response_csv(filename='smarttasker-tasks.csv')
 
 
 @login_required
 def task_export_json(request):
     tasks = Task.objects.filter(user=request.user).select_related('category')
+    log_activity(request.user, 'exported', summary='Exported tasks as JSON')
     return TaskExportService(tasks).response_json(filename='smarttasker-tasks.json')
+
+
+@login_required
+def activity_log(request):
+    activities = recent_activities(request.user, limit=30)
+    return render(request, 'tasks/activity_log.html', {'activities': activities})

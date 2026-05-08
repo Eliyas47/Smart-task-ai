@@ -14,6 +14,7 @@ Highlights
 - Task creation, categories, recurrence, filtering, and search
 - Dashboard with activity feed, stats, and AI-based suggestions
 - Task analytics report with CSV and JSON exports
+- Task activity log with durable audit history
 - Dockerfile and CI configuration for reproducible builds
 
 Quickstart (development)
@@ -64,6 +65,7 @@ Where to look
 - Task logic: `tasks/`
 - Dashboard & AI engine: `dashboard/ai_engine.py`
 - Reporting/export layer: `tasks/services/`
+- Audit/history layer: `tasks/services/activity.py`, `tasks/models.py`
 
 Requirements
 

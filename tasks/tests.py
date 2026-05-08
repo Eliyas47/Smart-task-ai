@@ -4,6 +4,7 @@ from django.utils import timezone
 from datetime import timedelta
 from accounts.models import CustomUser
 from .models import Task, Category
+from .models import TaskActivity
 from .services.analytics import TaskAnalyticsService
 from .services.exporting import TaskExportService
 
@@ -269,3 +270,20 @@ class TaskReportViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'application/json')
         self.assertIn('smarttasker-tasks.json', response['Content-Disposition'])
+
+
+class TaskActivityLogTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = CustomUser.objects.create_user(username='activity', password='pass123')
+        self.client.login(username='activity', password='pass123')
+        self.task = Task.objects.create(user=self.user, title='Tracked Task', priority=Task.PRIORITY_LOW)
+
+    def test_activity_log_records_task_actions(self):
+        self.client.post(reverse('tasks:complete', args=[self.task.pk]))
+        self.assertTrue(TaskActivity.objects.filter(user=self.user, action='completed').exists())
+
+    def test_activity_log_view_renders(self):
+        response = self.client.get(reverse('tasks:activity'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Activity Log')

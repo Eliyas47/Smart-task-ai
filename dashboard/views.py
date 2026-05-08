@@ -4,6 +4,7 @@ from django.utils import timezone
 from tasks.models import Task
 from .ai_engine import get_suggestions
 from tasks.services.analytics import TaskAnalyticsService
+from tasks.services.activity import recent_activities
 
 
 @login_required
@@ -44,5 +45,6 @@ def index(request):
         'completion_rate': round((completed / total * 100) if total else 0),
         'due_soon_count': len(analytics.due_soon_tasks()),
         'recurring_count': metrics.recurring,
+        'recent_activities': recent_activities(user, limit=8),
     }
     return render(request, 'dashboard/index.html', context)
