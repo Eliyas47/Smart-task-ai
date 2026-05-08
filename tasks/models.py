@@ -90,3 +90,16 @@ class Task(models.Model):
         self.status = self.STATUS_DONE
         self.completed_at = timezone.now()
         self.save()
+
+    def next_occurrence(self):
+        """Return the next deadline for recurring tasks after completion."""
+        if not self.deadline or self.recurrence == self.RECURRENCE_NONE:
+            return None
+        if self.recurrence == self.RECURRENCE_DAILY:
+            return self.deadline + timezone.timedelta(days=1)
+        if self.recurrence == self.RECURRENCE_WEEKLY:
+            return self.deadline + timezone.timedelta(weeks=1)
+        if self.recurrence == self.RECURRENCE_MONTHLY:
+            # Approximate: add 30 days
+            return self.deadline + timezone.timedelta(days=30)
+        return None
