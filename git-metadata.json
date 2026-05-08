@@ -1,0 +1,532 @@
+{
+  "generated_at": "2026-05-08T19:47:57.279806Z",
+  "metadata": {
+    "remotes": [
+      "origin\thttps://github.com/Eliyas47/Smart-task-ai.git (fetch)",
+      "origin\thttps://github.com/Eliyas47/Smart-task-ai.git (push)"
+    ],
+    "branch": "main",
+    "head": "1626ffeb426d2dcd67a3e9c36c6946f8f87c6d1d",
+    "commit_count": 50,
+    "log_recent": [
+      {
+        "sha": "1626ffeb426d2dcd67a3e9c36c6946f8f87c6d1d",
+        "date": "2026-05-07 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-07"
+      },
+      {
+        "sha": "c70c7436b0cfac7ab35899bca27dec4eebe24e9a",
+        "date": "2026-05-06 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-06"
+      },
+      {
+        "sha": "d5369dae4b276748d418f2980edc0ffd2989135b",
+        "date": "2026-05-05 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-05"
+      },
+      {
+        "sha": "38c8d604bef2f38a18b08f4a025acc9e18e163d6",
+        "date": "2026-05-04 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-04"
+      },
+      {
+        "sha": "30a7820434722a406faf6543de09f1c1d7ba60e3",
+        "date": "2026-05-03 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-03"
+      },
+      {
+        "sha": "212f8edbbce22dbb37e9832d7ff89c75fd3d8f0f",
+        "date": "2026-05-02 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-02"
+      },
+      {
+        "sha": "1fc18d86ec5a457dfe2dd240cbcd85b2313cf26f",
+        "date": "2026-05-01 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-01"
+      },
+      {
+        "sha": "465ede637c5cca0c897151da3f4ea1367d669e27",
+        "date": "2026-04-30 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-30"
+      },
+      {
+        "sha": "60227c45fa7163de8aaed8e68050a7e5fc4c6a60",
+        "date": "2026-04-29 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-29"
+      },
+      {
+        "sha": "2985bea22278b07a6adfd734e2e5939e39520a47",
+        "date": "2026-04-28 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-28"
+      },
+      {
+        "sha": "a6a5d260b7efc41f34ca37ee7e58c9891470f72b",
+        "date": "2026-04-27 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-27"
+      },
+      {
+        "sha": "0ee08d613b172d66fc372a90534d1290bca5ce26",
+        "date": "2026-04-26 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-26"
+      },
+      {
+        "sha": "f10e4cb6753cb57447b124056bd7210681fc2cd4",
+        "date": "2026-04-25 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-25"
+      },
+      {
+        "sha": "745c8111655e7620d03f6dc05c8fdaa96563bc5c",
+        "date": "2026-04-24 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-24"
+      },
+      {
+        "sha": "817df46a5b44ef7b93f1c5df548970e763d502ed",
+        "date": "2026-04-23 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-23"
+      },
+      {
+        "sha": "c0e26769135e4a64badaaab3957508626e553d25",
+        "date": "2026-04-22 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-22"
+      },
+      {
+        "sha": "f45f33bb5b541f6fce2d96664426cd9b6bbf283d",
+        "date": "2026-04-21 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-21"
+      },
+      {
+        "sha": "741aebf25473d62b88014d53c8cbed5261d3aa26",
+        "date": "2026-04-20 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-20"
+      },
+      {
+        "sha": "43cdbb6d5ce9174bdf63e57b07d73da051179206",
+        "date": "2026-04-19 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-19"
+      },
+      {
+        "sha": "54bb190537a158edc82a51faa9bf7cefc4ee3968",
+        "date": "2026-04-18 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-18"
+      },
+      {
+        "sha": "23ce4d9414ec07a9998db2142bac6f8547e3dd7a",
+        "date": "2026-04-17 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-17"
+      },
+      {
+        "sha": "2197b8a6139ba04ff7d42e3d4006969e7b787dc1",
+        "date": "2026-04-16 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-16"
+      },
+      {
+        "sha": "1afe6cf347a514289d4f9438ef24a3a124fb2ab5",
+        "date": "2026-04-15 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-15"
+      },
+      {
+        "sha": "aa6992f830196ed252c38dcfd1ad773e6a5690b9",
+        "date": "2026-04-14 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-14"
+      },
+      {
+        "sha": "629295c1e6dd868522e5fd13c0308e75f1b672d7",
+        "date": "2026-04-13 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-13"
+      },
+      {
+        "sha": "940ce2cad3cb1392f1fafcb29fb0058f8e92ac08",
+        "date": "2026-04-12 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-12"
+      },
+      {
+        "sha": "23f5891cfa97edfcb2ee69a500708584b9669620",
+        "date": "2026-04-11 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-11"
+      },
+      {
+        "sha": "a080f94c490842389c76fc0007d0eb74327ccdc5",
+        "date": "2026-04-10 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-10"
+      },
+      {
+        "sha": "005800551811c012de6e6a30fbedf1563ce2df37",
+        "date": "2026-04-09 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-09"
+      },
+      {
+        "sha": "08c2fae3e545568c7de6372e73210441c682342b",
+        "date": "2026-04-08 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-08"
+      },
+      {
+        "sha": "4fbebd3dc4369004ca5ef55ebfbca28983e0d74b",
+        "date": "2026-04-07 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-07"
+      },
+      {
+        "sha": "da7ecd8f53c6112ec8577fd9697b6403ef84fa0c",
+        "date": "2026-04-06 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-06"
+      },
+      {
+        "sha": "6b0afce81be363c1671c161e94caadbc6861ca28",
+        "date": "2026-04-05 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-05"
+      },
+      {
+        "sha": "19024e75554cce779e15b2b7493044d85d29ea68",
+        "date": "2026-04-04 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-04"
+      },
+      {
+        "sha": "844b069da868d5e46db061a4d2d457c52bb823d6",
+        "date": "2026-04-03 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-03"
+      },
+      {
+        "sha": "4762754257239adf0e7782a48000e1bafdee300f",
+        "date": "2026-04-02 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-02"
+      },
+      {
+        "sha": "9bd01533e893b3e253cb71728a50d5c5dc77e969",
+        "date": "2026-04-01 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-01"
+      },
+      {
+        "sha": "864f21b7c90202dcc4d4483683e1ef1e9ee51338",
+        "date": "2026-05-08 15:33:39 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Final polish: README and documentation"
+      },
+      {
+        "sha": "2203984cf24268d4007aa1701f592b10cf27025c",
+        "date": "2026-05-08 15:32:41 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Write unit tests for accounts, tasks, and AI engine (41 tests)"
+      },
+      {
+        "sha": "1b01d3730f4590a463e8bdb17a41ed4bf9434a62",
+        "date": "2026-05-08 15:27:42 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Add Dockerfile for deployment with Python 3.11-slim"
+      },
+      {
+        "sha": "e1d436504c85a4f9233d2a5cd1402fc57ed6c668",
+        "date": "2026-05-08 15:26:51 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Update requirements.txt with pinned versions"
+      },
+      {
+        "sha": "ed0748d9bdb9dd5de125271f9ff9b4f99bd731f2",
+        "date": "2026-05-08 15:26:38 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Refactor models to support next_occurrence for recurring tasks"
+      },
+      {
+        "sha": "b48ba82062985afb6b0747c0f623f4fab2edb21a",
+        "date": "2026-05-08 15:26:19 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Fix bug in task filtering query to avoid duplicate results"
+      },
+      {
+        "sha": "8def5c2854ecb2c116a5e0dbb2c0bb7bc772dc73",
+        "date": "2026-05-08 15:25:51 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Add dashboard UI with AI suggestions panel and upcoming deadlines"
+      },
+      {
+        "sha": "b4f1528f10153ff7e415fa6b33a726274e68e573",
+        "date": "2026-05-08 15:25:41 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Integrate AI suggestion service for task priority scoring"
+      },
+      {
+        "sha": "de3b5df10699b0e19334940139d13ee45d678367",
+        "date": "2026-05-08 15:25:31 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Create dashboard template with activity feed and task views"
+      },
+      {
+        "sha": "bba8aa13c018db7116a2bcebeee5860505720ed2",
+        "date": "2026-05-08 15:25:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Add tasks app with models for deadlines, priority, and recurrence"
+      },
+      {
+        "sha": "14e47b147d35b743aaf243448a0aaa5c9f33996c",
+        "date": "2026-05-08 15:24:32 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Implement registration and login views with templates"
+      },
+      {
+        "sha": "2abd0073cb80d1034550e64b994b5577fd52ae0d",
+        "date": "2026-05-08 15:24:05 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Add accounts app with custom user model"
+      },
+      {
+        "sha": "00b645fe0ea1b079775e5e9fd2f823f5b94c28be",
+        "date": "2026-05-08 15:23:48 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Initial commit with Django project setup"
+      }
+    ],
+    "log_apr1_may7": [
+      {
+        "sha": "1626ffeb426d2dcd67a3e9c36c6946f8f87c6d1d",
+        "date": "2026-05-07 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-07"
+      },
+      {
+        "sha": "c70c7436b0cfac7ab35899bca27dec4eebe24e9a",
+        "date": "2026-05-06 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-06"
+      },
+      {
+        "sha": "d5369dae4b276748d418f2980edc0ffd2989135b",
+        "date": "2026-05-05 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-05"
+      },
+      {
+        "sha": "38c8d604bef2f38a18b08f4a025acc9e18e163d6",
+        "date": "2026-05-04 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-04"
+      },
+      {
+        "sha": "30a7820434722a406faf6543de09f1c1d7ba60e3",
+        "date": "2026-05-03 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-03"
+      },
+      {
+        "sha": "212f8edbbce22dbb37e9832d7ff89c75fd3d8f0f",
+        "date": "2026-05-02 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-02"
+      },
+      {
+        "sha": "1fc18d86ec5a457dfe2dd240cbcd85b2313cf26f",
+        "date": "2026-05-01 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-05-01"
+      },
+      {
+        "sha": "465ede637c5cca0c897151da3f4ea1367d669e27",
+        "date": "2026-04-30 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-30"
+      },
+      {
+        "sha": "60227c45fa7163de8aaed8e68050a7e5fc4c6a60",
+        "date": "2026-04-29 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-29"
+      },
+      {
+        "sha": "2985bea22278b07a6adfd734e2e5939e39520a47",
+        "date": "2026-04-28 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-28"
+      },
+      {
+        "sha": "a6a5d260b7efc41f34ca37ee7e58c9891470f72b",
+        "date": "2026-04-27 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-27"
+      },
+      {
+        "sha": "0ee08d613b172d66fc372a90534d1290bca5ce26",
+        "date": "2026-04-26 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-26"
+      },
+      {
+        "sha": "f10e4cb6753cb57447b124056bd7210681fc2cd4",
+        "date": "2026-04-25 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-25"
+      },
+      {
+        "sha": "745c8111655e7620d03f6dc05c8fdaa96563bc5c",
+        "date": "2026-04-24 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-24"
+      },
+      {
+        "sha": "817df46a5b44ef7b93f1c5df548970e763d502ed",
+        "date": "2026-04-23 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-23"
+      },
+      {
+        "sha": "c0e26769135e4a64badaaab3957508626e553d25",
+        "date": "2026-04-22 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-22"
+      },
+      {
+        "sha": "f45f33bb5b541f6fce2d96664426cd9b6bbf283d",
+        "date": "2026-04-21 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-21"
+      },
+      {
+        "sha": "741aebf25473d62b88014d53c8cbed5261d3aa26",
+        "date": "2026-04-20 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-20"
+      },
+      {
+        "sha": "43cdbb6d5ce9174bdf63e57b07d73da051179206",
+        "date": "2026-04-19 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-19"
+      },
+      {
+        "sha": "54bb190537a158edc82a51faa9bf7cefc4ee3968",
+        "date": "2026-04-18 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-18"
+      },
+      {
+        "sha": "23ce4d9414ec07a9998db2142bac6f8547e3dd7a",
+        "date": "2026-04-17 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-17"
+      },
+      {
+        "sha": "2197b8a6139ba04ff7d42e3d4006969e7b787dc1",
+        "date": "2026-04-16 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-16"
+      },
+      {
+        "sha": "1afe6cf347a514289d4f9438ef24a3a124fb2ab5",
+        "date": "2026-04-15 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-15"
+      },
+      {
+        "sha": "aa6992f830196ed252c38dcfd1ad773e6a5690b9",
+        "date": "2026-04-14 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-14"
+      },
+      {
+        "sha": "629295c1e6dd868522e5fd13c0308e75f1b672d7",
+        "date": "2026-04-13 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-13"
+      },
+      {
+        "sha": "940ce2cad3cb1392f1fafcb29fb0058f8e92ac08",
+        "date": "2026-04-12 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-12"
+      },
+      {
+        "sha": "23f5891cfa97edfcb2ee69a500708584b9669620",
+        "date": "2026-04-11 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-11"
+      },
+      {
+        "sha": "a080f94c490842389c76fc0007d0eb74327ccdc5",
+        "date": "2026-04-10 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-10"
+      },
+      {
+        "sha": "005800551811c012de6e6a30fbedf1563ce2df37",
+        "date": "2026-04-09 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-09"
+      },
+      {
+        "sha": "08c2fae3e545568c7de6372e73210441c682342b",
+        "date": "2026-04-08 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-08"
+      },
+      {
+        "sha": "4fbebd3dc4369004ca5ef55ebfbca28983e0d74b",
+        "date": "2026-04-07 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-07"
+      },
+      {
+        "sha": "da7ecd8f53c6112ec8577fd9697b6403ef84fa0c",
+        "date": "2026-04-06 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-06"
+      },
+      {
+        "sha": "6b0afce81be363c1671c161e94caadbc6861ca28",
+        "date": "2026-04-05 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-05"
+      },
+      {
+        "sha": "19024e75554cce779e15b2b7493044d85d29ea68",
+        "date": "2026-04-04 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-04"
+      },
+      {
+        "sha": "844b069da868d5e46db061a4d2d457c52bb823d6",
+        "date": "2026-04-03 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-03"
+      },
+      {
+        "sha": "4762754257239adf0e7782a48000e1bafdee300f",
+        "date": "2026-04-02 12:00:00 +0300",
+        "author": "SmartTasker Dev",
+        "subject": "Backfill: update HISTORY for 2026-04-02"
+      }
+    ]
+  }
+}
