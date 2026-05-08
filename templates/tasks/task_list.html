@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Tasks — SmartTasker AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><i class="bi bi-list-task"></i> My Tasks <span class="badge bg-secondary">{{ total }}</span></h2>
+  <a href="{% url 'tasks:create' %}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> New Task</a>
+</div>
+
+<!-- Filters -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-sm-3">
+        <label class="form-label small">Search</label>
+        <input type="text" name="search" class="form-control form-control-sm"
+               value="{{ filter_form.search.value|default:'' }}" placeholder="Search tasks...">
+      </div>
+      <div class="col-sm-2">
+        <label class="form-label small">Status</label>
+        <select name="status" class="form-select form-select-sm">
+          {% for val, label in filter_form.fields.status.choices %}
+          <option value="{{ val }}" {% if filter_form.status.value == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label class="form-label small">Priority</label>
+        <select name="priority" class="form-select form-select-sm">
+          {% for val, label in filter_form.fields.priority.choices %}
+          <option value="{{ val }}" {% if filter_form.priority.value == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-3">
+        <label class="form-label small">Category</label>
+        <select name="category" class="form-select form-select-sm">
+          <option value="">All Categories</option>
+          {% for cat in filter_form.fields.category.queryset %}
+          <option value="{{ cat.pk }}" {% if filter_form.category.value|stringformat:"s" == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if tasks %}
+<div class="row g-3">
+  {% for task in tasks %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100 {% if task.is_overdue %}border-danger{% endif %}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="badge bg-{% if task.priority == 'critical' %}danger{% elif task.priority == 'high' %}warning text-dark{% elif task.priority == 'medium' %}info text-dark{% else %}secondary{% endif %}">
+            {{ task.get_priority_display }}
+          </span>
+          <span class="badge bg-{% if task.status == 'done' %}success{% elif task.status == 'in_progress' %}primary{% else %}secondary{% endif %}">
+            {{ task.get_status_display }}
+          </span>
+        </div>
+        <h6 class="card-title">
+          <a href="{% url 'tasks:detail' task.pk %}" class="text-decoration-none">{{ task.title }}</a>
+        </h6>
+        {% if task.description %}
+        <p class="card-text text-muted small">{{ task.description|truncatechars:80 }}</p>
+        {% endif %}
+        {% if task.deadline %}
+        <div class="small {% if task.is_overdue %}text-danger fw-bold{% else %}text-muted{% endif %}">
+          <i class="bi bi-clock"></i>
+          {% if task.is_overdue %}Overdue: {% endif %}{{ task.deadline|date:"M d, Y H:i" }}
+        </div>
+        {% endif %}
+      </div>
+      <div class="card-footer bg-transparent d-flex gap-2">
+        <a href="{% url 'tasks:edit' task.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+        {% if task.status != 'done' %}
+        <form method="post" action="{% url 'tasks:complete' task.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i></button>
+        </form>
+        {% endif %}
+        <a href="{% url 'tasks:delete' task.pk %}" class="btn btn-sm btn-outline-danger ms-auto"><i class="bi bi-trash"></i></a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+  <i class="bi bi-inbox fs-1"></i>
+  <p class="mt-3">No tasks found. <a href="{% url 'tasks:create' %}">Create one</a>.</p>
+</div>
+{% endif %}
+{% endblock %}
