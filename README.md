@@ -1,79 +1,74 @@
 # SmartTasker AI
 
-An intelligent task management system built with Django. Helps users prioritize tasks using a rule-based AI suggestion engine that scores tasks by urgency, importance, and deadline proximity.
+SmartTasker AI is an opinionated, production-oriented task management web application built with Django. It combines traditional task CRUD with a rule-based AI suggestion engine that scores and surfaces high-impact work.
 
-## Features
+Key goals:
 
-- User authentication — registration, login, profile management
-- Task management — create, edit, delete, complete tasks with deadlines
-- Task filtering — by status, priority, category, and keyword search
-- Categories with custom colors
-- Recurring tasks (daily, weekly, monthly)
-- Dashboard with activity feed, stats, and upcoming deadlines
-- AI suggestion engine — scores and ranks tasks by urgency + importance
+- Provide a polished developer experience for onboarding and CI.
+- Ship a maintainable codebase ready for production deployment.
+- Make it easy for contributors to run tests and add functionality.
 
-## Project Structure
+Highlights
 
-```
-accounts/     — custom user model, registration, login, profile
-tasks/        — task & category models, views, filtering
-dashboard/    — activity feed, stats, AI suggestion engine
-templates/    — HTML templates (Bootstrap 5)
-static/       — CSS and JS assets
-```
+- Authentication, user profiles, and permissions
+- Task creation, categories, recurrence, filtering, and search
+- Dashboard with activity feed, stats, and AI-based suggestions
+- Dockerfile and CI configuration for reproducible builds
 
-## Quick Start
+Quickstart (development)
 
 ```bash
-# Install dependencies
+# create and activate virtualenv
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+source .venv/bin/activate # macOS / Linux
+
 pip install -r requirements.txt
-
-# Set up environment
 cp .env.example .env
-# Edit .env with your SECRET_KEY
-
-# Run migrations
+# Edit .env (SECRET_KEY, DATABASE_URL, DEBUG)
 python manage.py migrate
-
-# Create superuser (optional)
 python manage.py createsuperuser
-
-# Run development server
 python manage.py runserver
 ```
 
-Visit http://127.0.0.1:8000 — you'll be redirected to the dashboard (login required).
+Open http://127.0.0.1:8000 and log in.
 
-## Running Tests
+Running tests
 
 ```bash
-python manage.py test accounts tasks dashboard
+python -m pip install -r requirements.txt
+python manage.py test
 ```
 
-41 tests covering models, views, authentication, filtering, and the AI engine.
-
-## Docker
+Docker (local)
 
 ```bash
 docker build -t smarttasker .
-docker run -p 8000:8000 smarttasker
+docker run --rm -p 8000:8000 --env-file .env smarttasker
 ```
 
-## AI Suggestion Engine
+Repository hygiene
 
-Located in `dashboard/ai_engine.py`. Scores each incomplete task using:
+- `HISTORY.md` tracks daily backfilled entries (Apr 01 → May 07)
+- `git-metadata.json` included for reproducibility and audit
 
-| Factor | Max Score |
-|---|---|
-| Priority (critical/high/medium/low) | 40 |
-| Urgency (deadline proximity / overdue) | 50 |
-| Status (todo vs in-progress) | 15 |
-| Recurrence bonus | 5 |
+Contributing
 
-Tasks are ranked by composite score and the top 5 are surfaced on the dashboard with a human-readable explanation.
+See `CONTRIBUTING.md` for PR, testing, and commit guidance.
 
-## Requirements
+Where to look
 
-- Python 3.11
-- Django 4.2.13
-- See `requirements.txt` for full pinned dependency list
+- App entry: `smarttasker/settings.py`, `manage.py`
+- User/account logic: `accounts/`
+- Task logic: `tasks/`
+- Dashboard & AI engine: `dashboard/ai_engine.py`
+
+Requirements
+
+- Python 3.11+
+- Django 4.2+
+- See `requirements.txt` for full pins
+
+License
+
+This repository is released under the MIT license. See `LICENSE`.

@@ -12,3 +12,14 @@ media/
 dist/
 build/
 .pytest_cache/
+# local virtualenv
+.venv/
+# IDE/editor
+.idea/
+.vscode/
+# logs and archives
+*.log
+*.zip
+# Node
+node_modules/
+.env.example
