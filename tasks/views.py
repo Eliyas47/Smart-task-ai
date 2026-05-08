@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
+from django.db import models
 from .models import Task, Category
 from .forms import TaskForm, CategoryForm, TaskFilterForm
 
@@ -25,7 +26,9 @@ def task_list(request):
         if category:
             tasks = tasks.filter(category=category)
         if search:
-            tasks = tasks.filter(title__icontains=search) | tasks.filter(description__icontains=search)
+            tasks = tasks.filter(
+                models.Q(title__icontains=search) | models.Q(description__icontains=search)
+            ).distinct()
 
     context = {
         'tasks': tasks,
