@@ -1,0 +1,27 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+}
+
+.card {
+  border-radius: 0.5rem;
+}
+
+.badge {
+  font-size: 0.75em;
+}
+
+/* Priority color helpers */
+.priority-critical { border-left: 4px solid #dc3545; }
+.priority-high     { border-left: 4px solid #ffc107; }
+.priority-medium   { border-left: 4px solid #0dcaf0; }
+.priority-low      { border-left: 4px solid #6c757d; }
