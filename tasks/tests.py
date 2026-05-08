@@ -4,6 +4,8 @@ from django.utils import timezone
 from datetime import timedelta
 from accounts.models import CustomUser
 from .models import Task, Category
+from .services.analytics import TaskAnalyticsService
+from .services.exporting import TaskExportService
 
 
 class TaskModelTest(TestCase):
@@ -154,3 +156,116 @@ class TaskViewTest(TestCase):
         other_task = Task.objects.create(user=other, title='Other Task', priority='low')
         response = self.client.get(reverse('tasks:detail', args=[other_task.pk]))
         self.assertEqual(response.status_code, 404)
+
+
+class TaskAnalyticsServiceTest(TestCase):
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(username='analytics', password='pass123')
+        self.work = Category.objects.create(user=self.user, name='Work')
+        self.personal = Category.objects.create(user=self.user, name='Personal')
+        self.overdue = Task.objects.create(
+            user=self.user,
+            title='Overdue Task',
+            category=self.work,
+            priority=Task.PRIORITY_CRITICAL,
+            status=Task.STATUS_TODO,
+            deadline=timezone.now() - timedelta(days=2),
+            recurrence=Task.RECURRENCE_WEEKLY,
+        )
+        self.due_soon = Task.objects.create(
+            user=self.user,
+            title='Due Soon Task',
+            category=self.personal,
+            priority=Task.PRIORITY_HIGH,
+            status=Task.STATUS_IN_PROGRESS,
+            deadline=timezone.now() + timedelta(days=2),
+        )
+        self.done = Task.objects.create(
+            user=self.user,
+            title='Done Task',
+            category=self.work,
+            priority=Task.PRIORITY_LOW,
+            status=Task.STATUS_DONE,
+        )
+
+    def test_metrics_and_breakdowns(self):
+        service = TaskAnalyticsService(Task.objects.filter(user=self.user).select_related('category'))
+        metrics = service.metrics()
+
+        self.assertEqual(metrics.total, 3)
+        self.assertEqual(metrics.completed, 1)
+        self.assertEqual(metrics.overdue, 1)
+        self.assertEqual(metrics.due_soon, 1)
+        self.assertEqual(metrics.recurring, 1)
+
+        self.assertEqual(service.priority_breakdown()[Task.PRIORITY_CRITICAL], 1)
+        self.assertEqual(service.status_breakdown()[Task.STATUS_DONE], 1)
+        self.assertEqual(service.category_breakdown()[0]['name'], 'Work')
+
+    def test_due_soon_and_overdue_lists(self):
+        service = TaskAnalyticsService(Task.objects.filter(user=self.user).select_related('category'))
+        overdue = service.overdue_tasks()
+        due_soon = service.due_soon_tasks()
+
+        self.assertEqual(len(overdue), 1)
+        self.assertEqual(overdue[0].title, 'Overdue Task')
+        self.assertEqual(len(due_soon), 1)
+        self.assertEqual(due_soon[0].title, 'Due Soon Task')
+
+
+class TaskExportServiceTest(TestCase):
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(username='exporter', password='pass123')
+        self.category = Category.objects.create(user=self.user, name='Work')
+        self.task = Task.objects.create(
+            user=self.user,
+            title='Export Me',
+            category=self.category,
+            priority=Task.PRIORITY_HIGH,
+            status=Task.STATUS_TODO,
+            deadline=timezone.now() + timedelta(days=1),
+        )
+
+    def test_to_csv_contains_headers_and_task(self):
+        csv_text = TaskExportService(Task.objects.filter(user=self.user).select_related('category')).to_csv()
+        self.assertIn('title,description,priority,status,category,deadline', csv_text)
+        self.assertIn('Export Me', csv_text)
+
+    def test_to_json_contains_task(self):
+        json_text = TaskExportService(Task.objects.filter(user=self.user).select_related('category')).to_json()
+        self.assertIn('Export Me', json_text)
+        self.assertIn('"priority": "high"', json_text)
+
+
+class TaskReportViewTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = CustomUser.objects.create_user(username='reporter', password='pass123')
+        self.client.login(username='reporter', password='pass123')
+        self.category = Category.objects.create(user=self.user, name='Work')
+        self.task = Task.objects.create(
+            user=self.user,
+            title='Report Task',
+            category=self.category,
+            priority=Task.PRIORITY_MEDIUM,
+            status=Task.STATUS_TODO,
+            deadline=timezone.now() + timedelta(days=3),
+        )
+
+    def test_report_view_renders(self):
+        response = self.client.get(reverse('tasks:report'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Task Report')
+        self.assertContains(response, 'Report Task')
+
+    def test_export_csv_view(self):
+        response = self.client.get(reverse('tasks:export_csv'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'text/csv')
+        self.assertIn('smarttasker-tasks.csv', response['Content-Disposition'])
+
+    def test_export_json_view(self):
+        response = self.client.get(reverse('tasks:export_json'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'application/json')
+        self.assertIn('smarttasker-tasks.json', response['Content-Disposition'])

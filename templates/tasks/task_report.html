@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Task Report — SmartTasker AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1"><i class="bi bi-bar-chart"></i> Task Report</h2>
+    <p class="text-muted mb-0">Operational overview of your workload, deadlines, and distribution.</p>
+  </div>
+  <div class="btn-group">
+    <a href="{% url 'tasks:export_csv' %}" class="btn btn-outline-primary">Export CSV</a>
+    <a href="{% url 'tasks:export_json' %}" class="btn btn-outline-secondary">Export JSON</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Total</div><div class="fs-3 fw-bold">{{ metrics.total }}</div></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Completed</div><div class="fs-3 fw-bold">{{ metrics.completed }}</div></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Overdue</div><div class="fs-3 fw-bold">{{ metrics.overdue }}</div></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Completion Rate</div><div class="fs-3 fw-bold">{{ metrics.completion_rate }}%</div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header fw-semibold">Priority Breakdown</div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          {% for key, value in priority_breakdown.items %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ key|capfirst }}</span>
+            <span class="badge bg-primary rounded-pill">{{ value }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header fw-semibold">Category Breakdown</div>
+      <div class="card-body">
+        {% if category_breakdown %}
+        <ul class="list-group list-group-flush">
+          {% for item in category_breakdown %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ item.name }}</span>
+            <span class="badge bg-secondary rounded-pill">{{ item.count }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted mb-0">No categories yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header fw-semibold">Due Soon</div>
+      <div class="card-body">
+        {% if due_soon %}
+        <div class="list-group list-group-flush">
+          {% for task in due_soon %}
+          <a href="{% url 'tasks:detail' task.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between">
+            <span>{{ task.title }}</span>
+            <small class="text-muted">{{ task.days_until_deadline }} day{{ task.days_until_deadline|pluralize }}</small>
+          </a>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No tasks due within the next week.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header fw-semibold">Recurrence & Productivity</div>
+      <div class="card-body">
+        <p class="mb-2"><strong>Recurring tasks:</strong> {{ metrics.recurring }}</p>
+        <p class="mb-2"><strong>To do:</strong> {{ metrics.todo }}</p>
+        <p class="mb-2"><strong>In progress:</strong> {{ metrics.in_progress }}</p>
+        <p class="mb-0"><strong>Average deadline horizon:</strong> {% if metrics.average_days_to_deadline %}{{ metrics.average_days_to_deadline }} days{% else %}N/A{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -6,6 +6,8 @@ from django.views.decorators.http import require_POST
 from django.db import models
 from .models import Task, Category
 from .forms import TaskForm, CategoryForm, TaskFilterForm
+from .services.analytics import TaskAnalyticsService
+from .services.exporting import TaskExportService
 
 
 @login_required
@@ -114,3 +116,32 @@ def category_create(request):
     else:
         form = CategoryForm()
     return render(request, 'tasks/category_form.html', {'form': form})
+
+
+@login_required
+def task_report(request):
+    tasks = Task.objects.filter(user=request.user).select_related('category')
+    analytics = TaskAnalyticsService(tasks)
+    metrics = analytics.metrics()
+    context = {
+        'metrics': metrics,
+        'priority_breakdown': analytics.priority_breakdown(),
+        'status_breakdown': analytics.status_breakdown(),
+        'recurrence_breakdown': analytics.recurrence_breakdown(),
+        'category_breakdown': analytics.category_breakdown(),
+        'due_soon': analytics.due_soon_tasks(),
+        'overdue_tasks': analytics.overdue_tasks(),
+    }
+    return render(request, 'tasks/task_report.html', context)
+
+
+@login_required
+def task_export_csv(request):
+    tasks = Task.objects.filter(user=request.user).select_related('category')
+    return TaskExportService(tasks).response_csv(filename='smarttasker-tasks.csv')
+
+
+@login_required
+def task_export_json(request):
+    tasks = Task.objects.filter(user=request.user).select_related('category')
+    return TaskExportService(tasks).response_json(filename='smarttasker-tasks.json')

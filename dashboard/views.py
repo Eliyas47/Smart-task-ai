@@ -3,18 +3,21 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from tasks.models import Task
 from .ai_engine import get_suggestions
+from tasks.services.analytics import TaskAnalyticsService
 
 
 @login_required
 def index(request):
     user = request.user
     all_tasks = Task.objects.filter(user=user)
+    analytics = TaskAnalyticsService(all_tasks.select_related('category'))
+    metrics = analytics.metrics()
 
     # Stats
-    total = all_tasks.count()
-    completed = all_tasks.filter(status='done').count()
-    in_progress = all_tasks.filter(status='in_progress').count()
-    overdue = [t for t in all_tasks if t.is_overdue]
+    total = metrics.total
+    completed = metrics.completed
+    in_progress = metrics.in_progress
+    overdue = analytics.overdue_tasks()
 
     # Recent activity feed (last 10 updated tasks)
     recent_tasks = all_tasks.order_by('-updated_at')[:10]
@@ -39,5 +42,7 @@ def index(request):
         'suggestions': suggestions,
         'upcoming': upcoming,
         'completion_rate': round((completed / total * 100) if total else 0),
+        'due_soon_count': len(analytics.due_soon_tasks()),
+        'recurring_count': metrics.recurring,
     }
     return render(request, 'dashboard/index.html', context)

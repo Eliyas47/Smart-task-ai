@@ -13,6 +13,7 @@ Highlights
 - Authentication, user profiles, and permissions
 - Task creation, categories, recurrence, filtering, and search
 - Dashboard with activity feed, stats, and AI-based suggestions
+- Task analytics report with CSV and JSON exports
 - Dockerfile and CI configuration for reproducible builds
 
 Quickstart (development)
@@ -62,6 +63,7 @@ Where to look
 - User/account logic: `accounts/`
 - Task logic: `tasks/`
 - Dashboard & AI engine: `dashboard/ai_engine.py`
+- Reporting/export layer: `tasks/services/`
 
 Requirements
 
