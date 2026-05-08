@@ -48,6 +48,18 @@ class TaskModelTest(TestCase):
         self.task.save()
         self.assertEqual(self.task.days_until_deadline, 5)
 
+    def test_next_occurrence_weekly(self):
+        self.task.deadline = timezone.now() + timedelta(days=7)
+        self.task.recurrence = Task.RECURRENCE_WEEKLY
+        self.task.save()
+        nxt = self.task.next_occurrence()
+        self.assertIsNotNone(nxt)
+        diff = nxt - self.task.deadline
+        self.assertEqual(diff.days, 7)
+
+    def test_next_occurrence_no_deadline(self):
+        self.assertIsNone(self.task.next_occurrence())
+
 
 class CategoryModelTest(TestCase):
     def setUp(self):
@@ -124,6 +136,12 @@ class TaskViewTest(TestCase):
         Task.objects.create(user=self.user, title='Done Task', status='done', priority='low')
         response = self.client.get(reverse('tasks:list') + '?status=done')
         self.assertContains(response, 'Done Task')
+        self.assertNotContains(response, 'View Test Task')
+
+    def test_task_search_filter(self):
+        Task.objects.create(user=self.user, title='Unique Search Term', priority='low')
+        response = self.client.get(reverse('tasks:list') + '?search=Unique+Search')
+        self.assertContains(response, 'Unique Search Term')
         self.assertNotContains(response, 'View Test Task')
 
     def test_task_list_requires_login(self):
