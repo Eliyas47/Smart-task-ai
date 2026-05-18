@@ -9,6 +9,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('tasks/', include('tasks.urls')),
     path('dashboard/', include('dashboard.urls')),
+    path('api/', include('api.urls')),
     path('', RedirectView.as_view(url='/dashboard/', permanent=False)),
 ]
 
