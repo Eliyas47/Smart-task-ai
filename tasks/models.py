@@ -12,6 +12,7 @@ class Category(models.Model):
     class Meta:
         verbose_name_plural = 'categories'
         unique_together = ('name', 'user')
+        ordering = ['name']
 
     def __str__(self):
         return self.name
